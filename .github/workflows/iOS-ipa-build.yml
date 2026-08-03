@@ -1,0 +1,60 @@
+name: iOS-ipa-build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios:
+    name: 🎉 iOS Build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          architecture: x64
+
+      - run: flutter pub get
+
+      # ios/ klasörü artık repoda commitli (yerelde `flutter create` ile üretildi),
+      # bu yüzden CI'da tekrar üretmeye gerek yok — direkt pod install'a geçiyoruz.
+      # Eğer app adı/portrait ayarlarını ios/Runner/Info.plist'e ELLE eklemediysen
+      # aşağıdaki PlistBuddy adımının yorumunu kaldırıp aktif edebilirsin.
+
+      # - name: Patch Info.plist (app name + portrait lock)
+      #   run: |
+      #     /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName OTOCEP : Sim" ios/Runner/Info.plist
+      #     /usr/libexec/PlistBuddy -c "Delete :UISupportedInterfaceOrientations" ios/Runner/Info.plist || true
+      #     /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations array" ios/Runner/Info.plist
+      #     /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" ios/Runner/Info.plist
+
+      - run: pod install
+        working-directory: ios
+
+      - run: pod repo update
+        working-directory: ios
+
+      - run: flutter build ios --release --no-codesign
+
+      - run: mkdir Payload
+        working-directory: build/ios/iphoneos
+
+      - run: mv Runner.app/ Payload
+        working-directory: build/ios/iphoneos
+
+      - name: Zip output
+        run: zip -qq -r -9 FlutterIpaExport.ipa Payload
+        working-directory: build/ios/iphoneos
+
+      - name: Upload binaries to release
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: build/ios/iphoneos/FlutterIpaExport.ipa
+          tag: v1.0
+          overwrite: true
+          body: "OTOCEP : Sim - unsigned build (AltStore/Sideloadly ile kur)"

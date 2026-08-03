@@ -20,11 +20,11 @@ void main() async {
     statusBarIconBrightness: Brightness.light,
   ));
 
-  runApp(const OtocepSimApp());
+  runApp(const OtoPazarSimApp());
 }
 
-class OtocepSimApp extends StatelessWidget {
-  const OtocepSimApp({super.key});
+class OtoPazarSimApp extends StatelessWidget {
+  const OtoPazarSimApp({super.key});
 
   @override
   Widget build(BuildContext context) {

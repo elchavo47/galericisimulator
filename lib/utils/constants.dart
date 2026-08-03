@@ -4,7 +4,7 @@ class AppConstants {
   static const String domain = "glockios.space";
   static const String baseUrl = "https://glockios.space/api";
 
-  static const String appName = "OTOCEP : Sim";
+  static const String appName = "OTOPAZAR:SIM";
 
   // Oyun ayarları
   static const double startingBalance = 1000000;

@@ -500,7 +500,7 @@
       "languageVersion": "3.4"
     },
     {
-      "name": "otocep_sim",
+      "name": "otopazar_sim",
       "rootUri": "../",
       "packageUri": "lib/",
       "languageVersion": "3.0"

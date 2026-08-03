@@ -1,4 +1,4 @@
-# OTOCEP : Sim — Kurulum
+# OTOPAZAR:SIM — Kurulum
 
 Bu klasörde sadece `lib/`, `pubspec.yaml` ve proje kodları var.
 `ios/` ve `android/` native klasörleri Flutter'ın kendi CLI'ı ile
@@ -35,7 +35,7 @@ sadece eksik olan `ios/`, `android/`, `test/` klasörlerini oluşturur.
 
 ```xml
 <key>CFBundleDisplayName</key>
-<string>OTOCEP : Sim</string>
+<string>OTOPAZAR:SIM</string>
 
 <key>UISupportedInterfaceOrientations</key>
 <array>

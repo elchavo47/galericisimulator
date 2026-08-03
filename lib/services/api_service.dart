@@ -75,6 +75,29 @@ class ApiService {
         ));
   }
 
+
+  // ============ PROFILE ============
+  Future<dynamic> getCurrentUser() async {
+    ApiException? lastError;
+    for (final path in const ['/auth/me', '/user/profile', '/users/me']) {
+      try {
+        return await _handle(() => http.get(_u(path), headers: _headers));
+      } on ApiException catch (e) {
+        lastError = e;
+        if (e.statusCode != 404) rethrow;
+      }
+    }
+    throw lastError ?? ApiException('Profil servisi bulunamadı.');
+  }
+
+  Future<dynamic> updateAvatar(String avatarId) {
+    return _handle(() => http.patch(
+          _u('/user/profile'),
+          headers: _headers,
+          body: jsonEncode({'avatar_id': avatarId}),
+        ));
+  }
+
   // ============ VEHICLES ============
   Future<dynamic> getMyVehicles() {
     return _handle(() => http.get(_u('/vehicles/my-vehicles'), headers: _headers));

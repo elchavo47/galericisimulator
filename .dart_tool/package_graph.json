@@ -1,10 +1,10 @@
 {
   "roots": [
-    "otocep_sim"
+    "otopazar_sim"
   ],
   "packages": [
     {
-      "name": "otocep_sim",
+      "name": "otopazar_sim",
       "version": "1.0.0+1",
       "dependencies": [
         "animated_text_kit",
